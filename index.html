@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Karthick Website</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            width: 200px;
+            padding: 12px;
+            margin: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #homePage {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div class="box" id="loginPage">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- HOME SECTION -->
+<div id="homePage">
+    <h1>Welcome Karthick 👋</h1>
+
+    <button onclick="openSite('https://www.instagram.com')">Instagram</button><br>
+    <button onclick="openSite('https://www.youtube.com')">YouTube</button><br>
+    <button onclick="openSite('https://www.facebook.com')">Facebook</button><br>
+    <button onclick="openSite('https://www.whatsapp.com')">WhatsApp</button><br>
+    <button onclick="openSite('https://www.flipkart.com')">Flipkart</button><br>
+    <button onclick="openSite('https://www.amazon.in')">Amazon</button><br>
+    <button onclick="openSite('https://www.shopsy.in')">Shopsy</button>
+</div>
+
+<script>
+
+// Simple "Database"
+var database = {
+    username: "Karthick M",
+    password: "Karthick 143*"
+};
+
+function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    if(user === database.username && pass === database.password) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("homePage").style.display = "block";
+    } else {
+        document.getElementById("error").innerHTML = "Invalid Username or Password";
+    }
+}
+
+function openSite(url) {
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
